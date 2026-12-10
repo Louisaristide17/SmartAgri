@@ -1,0 +1,21 @@
+/* Page de connexion SmartAgri */
+.auth { display: flex; min-height: 100vh; flex-wrap: wrap; }
+.auth-brand { flex: 1 1 420px; background: var(--green-900); color: #fff; padding: 40px 48px; display: flex; flex-direction: column; gap: 40px; }
+.auth-pitch { margin: auto 0; display: flex; flex-direction: column; gap: 18px; max-width: 480px; }
+.auth-pitch h1 { font-family: var(--font-title); font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; }
+.auth-pitch p { color: #C9D8CF; font-size: 16px; line-height: 1.55; }
+.auth-pitch ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.auth-pitch li { padding-left: 22px; position: relative; color: #E4EEE7; font-size: 15px; }
+.auth-pitch li::before { content: ''; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border-radius: 3px; background: var(--ochre-300); }
+.auth-foot { font-size: 12px; color: #A9C2B4; }
+.auth-main { flex: 1 1 480px; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+.auth-card { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 24px; }
+.auth-card .segmented button { flex: 1; min-height: 40px; }
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+.auth-form[hidden] { display: none; }
+.err { color: var(--red-700); min-height: 1em; }
+@media (max-width: 760px) {
+  .auth-brand { padding: 28px 24px; gap: 20px; }
+  .auth-pitch h1 { font-size: 26px; }
+  .auth-pitch ul, .auth-foot { display: none; }
+}

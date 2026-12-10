@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Chargement - SmartAgri</title>
+<meta name="theme-color" content="#F5F3EC">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../app/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../app/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="loading-page">
+<main class="loader" aria-labelledby="loader-title">
+  <div class="loader-brand">
+    <svg width="48" height="48" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#17352A"/><path d="M8 22c6 0 10-3 12-10M8 22c0-6 4-11 14-12-1 8-5 12-14 12z" fill="none" stroke="#F5F3EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><span class="loader-name">SmartAgri</span><span class="loader-sub">Côte d'Ivoire</span></div>
+  </div>
+
+  <div class="loader-head">
+    <h1 class="loader-title" id="loader-title">Préparation de votre espace</h1>
+    <p class="loader-lead" id="loader-lead">Un instant, nous rassemblons vos informations.</p>
+  </div>
+
+  <div class="loader-bar" role="progressbar" aria-label="Progression du chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span id="loader-fill"></span>
+  </div>
+
+  <ol class="loader-steps" id="loader-steps" aria-live="polite">
+    <li data-state="wait"><span class="mark" aria-hidden="true"></span><div><span class="lbl">Vérification de votre session</span><span class="det"></span></div></li>
+    <li data-state="wait"><span class="mark" aria-hidden="true"></span><div><span class="lbl">Chargement de vos parcelles</span><span class="det"></span></div></li>
+    <li data-state="wait"><span class="mark" aria-hidden="true"></span><div><span class="lbl">Saison en cours dans votre région</span><span class="det"></span></div></li>
+  </ol>
+
+  <div class="loader-error" id="loader-error" role="alert" hidden>
+    <p id="loader-error-msg"></p>
+    <div class="row">
+      <button class="btn btn-primary" type="button" id="loader-retry">Réessayer</button>
+      <button class="btn" type="button" id="loader-back">Retour à la connexion</button>
+    </div>
+  </div>
+</main>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/chargement.js"></script>
+</body>
+</html>

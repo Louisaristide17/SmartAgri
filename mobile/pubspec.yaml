@@ -1,0 +1,29 @@
+name: smartagri
+description: SmartAgri, suivi des parcelles, calendrier cultural, météo et conseil agricole pour la Côte d'Ivoire.
+publish_to: 'none'
+version: 2.0.0+2
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+  flutter: '>=3.35.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.1
+  shared_preferences: ^2.2.3
+  google_fonts: ^6.2.1
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Polices Inter et Sora embarquées : l'application fonctionne sans connexion.
+    - assets/google_fonts/

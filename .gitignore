@@ -1,0 +1,27 @@
+# Secrets : ne jamais publier
+.env
+backend/.env
+backend/.secret_key
+
+# Données locales
+backend/*.db
+backend/*.db-journal
+
+# Python
+backend/venv/
+.venv/
+venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Flutter
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins*
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

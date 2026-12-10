@@ -1,0 +1,56 @@
+# SmartAgri : base de données, API et interface web
+#
+#   docker compose up --build
+#
+# Interface web : http://localhost:5500   (compte demo@smartagri.com / Demo1234!)
+# API           : http://localhost:8000   (documentation sur /docs)
+#
+# Les valeurs sensibles (clé Groq, clé de signature) se placent dans un fichier .env
+# à côté de ce fichier : voir .env.example.
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartagri
+      POSTGRES_USER: smartagri
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartagri}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartagri -d smartagri"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://smartagri:${POSTGRES_PASSWORD:-smartagri}@db:5432/smartagri
+      SECRET_KEY: ${SECRET_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      ALLOWED_ORIGINS: http://localhost:5500,http://127.0.0.1:5500
+      ENV: ${ENV:-dev}
+      DEMO_ACCOUNT: ${DEMO_ACCOUNT:-true}
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5500:80"
+
+volumes:
+  pgdata:

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Connexion - SmartAgri</title>
+<meta name="theme-color" content="#17352A">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../app/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../app/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../app/assets/css/app.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="auth">
+  <section class="auth-brand" aria-hidden="false">
+    <div class="brand"><span id="logo"></span><div><span class="brand-name">SmartAgri</span><span class="brand-sub">Côte d'Ivoire</span></div></div>
+    <div class="auth-pitch">
+      <h1>Le bon geste, au bon moment, sur chaque parcelle.</h1>
+      <p>Calendrier cultural par région, météo du jour, état du sol et conseils adaptés à votre saison.</p>
+      <ul>
+        <li>Carte des 12 districts : saisons, sols et cultures possibles</li>
+        <li>Météo réelle et indication pour semer ou attendre</li>
+        <li>Un conseiller agricole disponible à toute heure</li>
+      </ul>
+    </div>
+    <span class="auth-foot">SmartAgri, 2026</span>
+  </section>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="segmented" role="tablist" aria-label="Accès au compte">
+        <button role="tab" id="tab-login" aria-selected="true" aria-pressed="true" aria-controls="form-login">Connexion</button>
+        <button role="tab" id="tab-register" aria-selected="false" aria-pressed="false" aria-controls="form-register">Créer un compte</button>
+      </div>
+
+      <form id="form-login" class="auth-form" novalidate>
+        <div><h2 class="title" style="font-size:24px">Bon retour</h2><p class="small muted">Connectez-vous pour retrouver vos parcelles.</p></div>
+        <div class="field"><label for="l-email">Adresse e-mail</label><input class="input" id="l-email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="l-pass">Mot de passe</label><input class="input" id="l-pass" type="password" autocomplete="current-password" required></div>
+        <p class="small err" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+        <button class="btn" type="button" id="demo">Essayer avec le compte de démonstration</button>
+      </form>
+
+      <form id="form-register" class="auth-form" novalidate hidden>
+        <div><h2 class="title" style="font-size:24px">Créer un compte</h2><p class="small muted">Gratuit, en moins d'une minute.</p></div>
+        <div class="form-grid">
+          <div class="field"><label for="r-first">Prénom</label><input class="input" id="r-first" autocomplete="given-name" required></div>
+          <div class="field"><label for="r-last">Nom</label><input class="input" id="r-last" autocomplete="family-name" required></div>
+          <div class="field full"><label for="r-email">Adresse e-mail</label><input class="input" id="r-email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="r-phone">Téléphone</label><input class="input" id="r-phone" type="tel" autocomplete="tel" placeholder="+225"></div>
+          <div class="field"><label for="r-role">Profil</label><select class="select" id="r-role">
+            <option value="agriculteur">Exploitant</option><option value="cooperative">Coopérative</option>
+            <option value="conseiller">Conseiller agricole</option><option value="chercheur">Chercheur</option></select></div>
+          <div class="field full"><label for="r-pass">Mot de passe</label><input class="input" id="r-pass" type="password" autocomplete="new-password" minlength="8" required>
+            <span class="small muted">8 caractères au minimum.</span></div>
+        </div>
+        <p class="small err" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Créer mon compte</button>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="../app/assets/js/api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
