@@ -1,9 +1,11 @@
 /**
  * SmartAgri - client de l'API et fonctions communes.
- * Adresse de l'API : http://localhost:8000 par défaut. Pour la changer,
- * définir window.SMARTAGRI_API avant de charger ce fichier.
+ * Adresse de l'API : le serveur local quand l'interface est ouverte sur ce poste,
+ * le serveur en ligne sinon. window.SMARTAGRI_API, défini avant ce fichier, a priorité.
  */
-const API_BASE = window.SMARTAGRI_API || 'http://localhost:8000';
+const API_EN_LIGNE = 'https://smartagri-api.vercel.app';
+const INTERFACE_LOCALE = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+const API_BASE = window.SMARTAGRI_API || (INTERFACE_LOCALE ? 'http://localhost:8000' : API_EN_LIGNE);
 
 /* Installation possible comme application (manifeste et service worker à la racine de frontend). */
 if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && document.currentScript) {
@@ -41,10 +43,16 @@ async function request(method, path, body = null, auth = true) {
     headers.Authorization = `Bearer ${token}`;
   }
   let response;
-  try {
-    response = await fetch(`${API_BASE}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
-  } catch {
-    throw new Error("Impossible de joindre le serveur SmartAgri. Vérifiez qu'il est démarré.");
+  // En ligne, un incident réseau passager est réessayé avant d'abandonner.
+  const essais = INTERFACE_LOCALE ? 1 : 3;
+  for (let i = 1; ; i++) {
+    try {
+      response = await fetch(`${API_BASE}${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+      break;
+    } catch {
+      if (i >= essais) throw new Error("Impossible de joindre le serveur SmartAgri. Vérifiez qu'il est démarré.");
+      await new Promise((r) => setTimeout(r, 3000));
+    }
   }
   if (response.status === 401 && auth) { Auth.logout(); throw new Error('Session expirée.'); }
   if (response.status === 204) return null;

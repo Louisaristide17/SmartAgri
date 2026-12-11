@@ -10,6 +10,8 @@ Une même API sert trois interfaces :
 - **Mobile et desktop** : application Flutter pour Android, iOS, Windows, macOS et Linux.
 - **API** : FastAPI, PostgreSQL et PostGIS, migrations Alembic, conseiller relié à Groq.
 
+**Démo en ligne : https://louisaristide17.github.io/SmartAgri/** (compte `demo@smartagri.com`, mot de passe `Demo1234!`).
+
 ![Tableau de bord](docs/captures/web-tableau-de-bord.png)
 
 ## Sommaire
@@ -17,6 +19,7 @@ Une même API sert trois interfaces :
 - [Fonctionnalités](#fonctionnalités)
 - [Architecture](#architecture)
 - [Démarrage rapide avec Docker](#démarrage-rapide-avec-docker)
+- [Déploiement](#déploiement)
 - [Développement local](#développement-local)
 - [Base de données](#base-de-données)
 - [Tests et intégration continue](#tests-et-intégration-continue)
@@ -127,6 +130,18 @@ Au premier démarrage, l'API applique les migrations et crée un compte de démo
 | demo@smartagri.com | Demo1234! |
 
 Sans clé Groq, le conseiller répond à partir de sa base de connaissances locale et de la fiche de la région.
+
+## Déploiement
+
+La démo en ligne repose sur trois offres gratuites :
+
+| Élément | Hébergeur | Configuration |
+|---|---|---|
+| Interface web | GitHub Pages | [.github/workflows/pages.yml](.github/workflows/pages.yml), publiée à chaque modification de `frontend/` |
+| API | Vercel, fonctions Python (dossier racine du projet : `backend/`) | [backend/vercel.json](backend/vercel.json) |
+| Base de données | Neon, PostgreSQL avec PostGIS | adresse fournie à Vercel dans `DATABASE_URL` |
+
+Les migrations sont appliquées par l'API à son démarrage, y compris l'activation de PostGIS. Variables à définir sur Vercel : `DATABASE_URL`, `SECRET_KEY`, `GROQ_API_KEY`, `ALLOWED_ORIGINS=https://louisaristide17.github.io`, `ENV=production`. L'image Docker de `backend/` permet aussi un déploiement sur tout hébergeur de conteneurs. En production (`ENV=production`), la documentation interactive est masquée et seule l'interface publiée sur GitHub Pages peut appeler l'API.
 
 ## Développement local
 

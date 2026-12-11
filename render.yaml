@@ -1,0 +1,32 @@
+# Déploiement de l'API SmartAgri sur Render (offre gratuite).
+# Render : New > Blueprint > choisir ce dépôt. La base PostgreSQL (avec PostGIS) est hébergée
+# chez Neon : son adresse est demandée à la création (DATABASE_URL).
+# L'interface web est publiée séparément sur GitHub Pages (.github/workflows/pages.yml).
+
+services:
+  - type: web
+    name: smartagri-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://louisaristide17.github.io
+      - key: ENV
+        value: production
+      - key: DEMO_ACCOUNT
+        value: "true"
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"

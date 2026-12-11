@@ -37,8 +37,13 @@ def _load_secret_key() -> str:
     if fichier.exists() and len(fichier.read_text().strip()) >= 32:
         return fichier.read_text().strip()
     key = secrets.token_urlsafe(48)
-    fichier.write_text(key)
-    print("SECRET_KEY absente ou trop faible : une clé aléatoire a été générée dans backend/.secret_key")
+    try:
+        fichier.write_text(key)
+        print("SECRET_KEY absente ou trop faible : une clé aléatoire a été générée dans backend/.secret_key")
+    except OSError:
+        # Système de fichiers en lecture seule (hébergement sans serveur) : clé gardée en mémoire,
+        # les sessions ne survivent pas à un redémarrage. Définir SECRET_KEY dans ce cas.
+        print("SECRET_KEY absente : clé temporaire en mémoire. Définissez SECRET_KEY.")
     return key
 
 

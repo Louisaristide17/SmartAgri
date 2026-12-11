@@ -7,7 +7,6 @@ ReDoc       : http://localhost:8000/redoc
 """
 import logging
 import os
-from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,16 +18,13 @@ from seed import seed_demo
 from security import SecurityMiddleware, allowed_origins, LOCAL_ORIGIN_REGEX
 from routers import auth_router, parcelles_router, prediction_router, meteo_router, agribot_router, carte_router
 
-# ─── Schéma de la base : migrations Alembic appliquées au démarrage ──
+# ─── Schéma de la base et compte de démonstration ───────────────
+# Exécutés au chargement du module, et non dans un événement de démarrage, pour fonctionner
+# aussi sur les hébergements sans serveur qui ne déclenchent pas ces événements.
 upgrade_database()
+seed_demo()
 
 PRODUCTION = os.getenv("ENV", "dev").lower() == "production"
-
-
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
-    seed_demo()          # compte de démonstration, sauf si DEMO_ACCOUNT=false
-    yield
 
 # ─── Application FastAPI ──────────────────────────────────────────
 app = FastAPI(
@@ -39,7 +35,6 @@ app = FastAPI(
         "**Compte de démo** : `demo@smartagri.com` / `Demo1234!`"
     ),
     version     = "1.0.0",
-    lifespan    = lifespan,
     # La documentation interactive n'est pas publiée en production.
     docs_url    = None if PRODUCTION else "/docs",
     redoc_url   = None if PRODUCTION else "/redoc",

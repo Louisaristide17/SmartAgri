@@ -1,6 +1,6 @@
 /* SmartAgri : mise en cache des pages et ressources de l'interface, pour un affichage rapide
    et une ouverture possible sans réseau. Les appels à l'API ne sont jamais mis en cache. */
-const CACHE = 'smartagri-web-2';
+const CACHE = 'smartagri-web-5';
 
 self.addEventListener('install', () => self.skipWaiting());
 
